@@ -1,5 +1,7 @@
 # CI training
 
+This is a temporary string.
+
 # Example app for CI Hexlet course
 
 Starting boilerplate of [Strapi](https://strapi.io/) application
