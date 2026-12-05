@@ -15,10 +15,13 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.5.0
       - run: mise run setup
-      - parallel:
-        - name: Lint
-          run: mise run lint
-        - name: Test
-          run: mise run test
-      - name: Checks completed
-        run: echo "All checks completed"
+      - name: Test
+        id: tests
+        background: true
+        run: mise run test
+      - name: Lint
+        run: mise run lint
+      - name: Wait for tests to complete
+        wait: tests
+      - name: Wait for remaining work
+        wait-all:

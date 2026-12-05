@@ -41,6 +41,9 @@ run = "pnpm run build"
 description = "Все проверки, тот же набор, что гоняет CI"
 run = "hk check --all"
 
+[tasks.serve-demo]
+run = "node demo-server.js"
+
 [tasks.fix]
 description = "Применить автоисправления"
 run = "hk fix --all"
